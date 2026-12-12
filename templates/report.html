@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Report</h2>
+
+  <form method="get">
+    <label>
+      Genre
+      <select name="genre_id">
+        <option value="">All</option>
+        {% for g in genres %}
+          <option value="{{ g.genre_id }}"
+                  {% if sel.get('genre_id') == g.genre_id|string %}selected{% endif %}>
+            {{ g.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>
+      Year from
+      <input type="number" name="year_min" value="{{ sel.get('year_min', '') }}">
+    </label>
+    <label>
+      to
+      <input type="number" name="year_max" value="{{ sel.get('year_max', '') }}">
+    </label>
+    <br>
+
+    <label>
+      Rating from
+      <input type="number" step="0.1" name="rating_min" value="{{ sel.get('rating_min', '') }}">
+    </label>
+    <label>
+      to
+      <input type="number" step="0.1" name="rating_max" value="{{ sel.get('rating_max', '') }}">
+    </label>
+
+    <button>Filter</button>
+  </form>
+
+  <div class="stats">
+    <b>{{ stats.n }} books</b>
+    · avg rating {{ "%.2f"|format(stats.avg_rating) if stats.n else "-" }}
+    · avg pages {{ "%.0f"|format(stats.avg_pages) if stats.n else "-" }}
+  </div>
+
+  <table>
+    <tr>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Genre</th>
+      <th>Year</th>
+      <th>Pages</th>
+      <th>Rating</th>
+      <th>Genre avg</th>
+    </tr>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.title }}</td>
+        <td>{{ r.author }}</td>
+        <td>{{ r.genre }}</td>
+        <td>{{ r.year }}</td>
+        <td>{{ r.pages }}</td>
+        <td>{{ r.rating }}</td>
+        <td>{{ "%.2f"|format(r.genre_avg) }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}
